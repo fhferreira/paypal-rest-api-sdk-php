@@ -1,6 +1,19 @@
 PayPal PHP SDK release notes
 ============================
 
+1.15.0
+-----
+Fork `fhferreira/paypal-rest-api-sdk-php`.
+
+* No `E_DEPRECATED` on PHP 8.1 to 8.4, at load time or at run time:
+  * `PayPalRestCall::execute()`, `PayPalHttpConfig::getHttpConstantsFromConfigs()` and `AuthorizationCache::push()`: the first parameter no longer has a default. It sat before required parameters, so it was required already (PHP 8 warned "Optional parameter declared before required parameter"); every call passes it.
+  * `ReflectionUtil::getter()`: the callback is `array(__CLASS__, 'replace_callback')` instead of the string `"self::replace_callback"` (deprecated in PHP 8.2).
+  * `FormatConverter::formatToNumber()`/`formatToPrice()`, `NumericValidator::validate()`, `AuthorizationCache` config values and `Payment::getToken()` no longer pass `null` to `trim()`, `strpos()`, `parse_url()` or `parse_str()` (deprecated in PHP 8.1). The results are the same: a `null` amount still formats to `null`, a payment without approval link still has a `null` token.
+* `psr/log` 3 works: `PayPalLogger::log()` declares `: void`. The 1.14 constraint already allowed `psr/log` 3, but loading the logger with it was a fatal error ("must be compatible with Psr\Log\AbstractLogger::log(...): void"), so any API call failed. `psr/log` 1 and 2 keep working.
+* Minimum PHP is now 7.1 (was 5.3), for the `: void` return type. Composer keeps installing 1.14 on older PHP.
+* No change to the API, the requests sent or the values returned.
+* Dev: PHPUnit 9.6 tests (the fork had none): a payment created and read back through cURL against a local fake of the PayPal API, the changed helpers, and `NoDeprecationTest`, which runs the SDK in a fresh PHP where any deprecation, notice or warning is an exception before the autoloader and fails on 1.14. GitHub Actions runs them on PHP 7.3 to 8.4 (psr/log 1, 2 and 3 on 8.4) and `php -l` on 7.1 and 7.2. `phpunit.integration.xml` (for tests that are not in this fork) was removed.
+
 1.14.0
 -----
 * Update sdk_config.ini log.LogLevel comments [#983](https://github.com/paypal/PayPal-PHP-SDK/pull/983).

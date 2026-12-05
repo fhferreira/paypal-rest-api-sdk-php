@@ -48,3 +48,9 @@ Thumbs.db
 *.mov
 *.wmv
 
+
+# Composer and PHPUnit
+/vendor/
+composer.lock
+.phpunit.result.cache
+/build/

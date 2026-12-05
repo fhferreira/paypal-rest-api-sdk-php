@@ -2,7 +2,7 @@
 
 ![Home Image](https://raw.githubusercontent.com/wiki/paypal/PayPal-PHP-SDK/images/homepage.jpg)
 
-[![Build Status](https://travis-ci.org/paypal/PayPal-PHP-SDK.svg?branch=master)](https://travis-ci.org/paypal/PayPal-PHP-SDK)
+[![tests](https://github.com/fhferreira/paypal-rest-api-sdk-php/actions/workflows/tests.yml/badge.svg)](https://github.com/fhferreira/paypal-rest-api-sdk-php/actions/workflows/tests.yml)
 [![Coverage Status](https://coveralls.io/repos/paypal/PayPal-PHP-SDK/badge.svg?branch=master)](https://coveralls.io/r/paypal/PayPal-PHP-SDK?branch=master)
 
 __Welcome to PayPal PHP SDK__. This repository contains PayPal's PHP SDK and samples for REST API.
@@ -39,7 +39,7 @@ We're releasing a [brand new version of our SDK!](https://github.com/paypal/PayP
 
 ## Prerequisites
 
-   - PHP 5.3 or above
+   - PHP 7.1 or above (tested on 7.3 to 8.4, with no deprecation notice on PHP 8.4)
    - [curl](https://secure.php.net/manual/en/book.curl.php), [json](https://secure.php.net/manual/en/book.json.php) & [openssl](https://secure.php.net/manual/en/book.openssl.php) extensions must be enabled
 
 

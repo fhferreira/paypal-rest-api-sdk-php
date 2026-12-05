@@ -53,7 +53,7 @@ abstract class AuthorizationCache
      * @param      $tokenExpiresIn
      * @throws \Exception
      */
-    public static function push($config = null, $clientId, $accessToken, $tokenCreateTime, $tokenExpiresIn)
+    public static function push($config, $clientId, $accessToken, $tokenCreateTime, $tokenExpiresIn)
     {
         // Return if not enabled
         if (!self::isEnabled($config)) {
@@ -118,6 +118,6 @@ abstract class AuthorizationCache
     private static function getConfigValue($key, $config)
     {
         $config = ($config && is_array($config)) ? $config : PayPalConfigManager::getInstance()->getConfigHashmap();
-        return (array_key_exists($key, $config)) ? trim($config[$key]) : null;
+        return (array_key_exists($key, $config)) ? trim($config[$key] ?? '') : null;
     }
 }

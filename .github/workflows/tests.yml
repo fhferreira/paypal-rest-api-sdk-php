@@ -1,0 +1,52 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }} / psr/log ${{ matrix.psr-log }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+        psr-log: ['newest']
+        include:
+          - php: '8.4'
+            psr-log: '^1.1'
+          - php: '8.4'
+            psr-log: '^2.0'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json, openssl
+          coverage: none
+      - name: Pin psr/log
+        if: matrix.psr-log != 'newest'
+        run: composer require --no-update --no-interaction "psr/log:${{ matrix.psr-log }}"
+      - run: composer update --no-progress --no-interaction --prefer-dist
+      - run: composer show psr/log | grep -E '^versions'
+      - run: vendor/bin/phpunit
+
+  # PHPUnit 9 needs PHP 7.3; on 7.1 and 7.2 (still allowed by composer.json) check the syntax.
+  lint-old-php:
+    name: php -l on PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.1', '7.2']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: find lib -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null

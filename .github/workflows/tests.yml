@@ -10,26 +10,27 @@ permissions:
 
 jobs:
   tests:
-    name: PHP ${{ matrix.php }}${{ matrix.psr-log && format(' / psr/log {0}', matrix.psr-log) || '' }}
+    name: PHP ${{ matrix.php }} / psr/log ${{ matrix.psr-log }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         php: ['7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+        psr-log: ['newest']
         include:
           - php: '8.4'
             psr-log: '^1.1'
           - php: '8.4'
             psr-log: '^2.0'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: curl, json, openssl
           coverage: none
       - name: Pin psr/log
-        if: matrix.psr-log
+        if: matrix.psr-log != 'newest'
         run: composer require --no-update --no-interaction "psr/log:${{ matrix.psr-log }}"
       - run: composer update --no-progress --no-interaction --prefer-dist
       - run: composer show psr/log | grep -E '^versions'
@@ -43,7 +44,7 @@ jobs:
       matrix:
         php: ['7.1', '7.2']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
